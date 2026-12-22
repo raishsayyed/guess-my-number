@@ -1,6 +1,7 @@
 'use strict';
 const secretNumber = Math.trunc(Math.random() * 20) + 1;
 let score = 20;
+let highScore = 0;
 
 // Event listener for the "Check" button
 document.querySelector('.check').addEventListener('click', function () {
@@ -17,6 +18,10 @@ document.querySelector('.check').addEventListener('click', function () {
       document.querySelector('.number').textContent = secretNumber;
       document.querySelector('body').style.backgroundColor = '#60b347';
       document.querySelector('.number').style.width = '30rem';
+      if (score > highScore) {
+        highScore = score;
+        document.querySelector('.highscore').textContent = highScore;
+      }
     } else if (inputValue > secretNumber) {
       document.querySelector('.message').textContent = '😔 Too high!';
       score--;
